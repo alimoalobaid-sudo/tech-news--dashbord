@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a192a">
+<title>TECHPULSE | نبض التقنية</title>
+<style>
+:root{color-scheme:light;--navy:#0a192a;--blue:#19334e;--silver:#cbd5df;--bg:#edf1f5;--card:#fff;--text:#14283b;--muted:#66778a;--line:#dbe3eb;--accent:#244e74;--soft:#e8eff6}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.65 "Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body.dark{color-scheme:dark;--bg:#081421;--card:#102235;--text:#eaf1f8;--muted:#a6b7c8;--line:#263c52;--accent:#bfd0e2;--soft:#1b334b}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4c92c9;outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+header{background:#0a192a;color:#e8eef5;border-bottom:1px solid #33495f}
+.top{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,#f3f7fb,#98acbf);color:#10273e;display:grid;place-items:center;box-shadow:0 4px 18px #0005}
+.logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font-size:19px;letter-spacing:1px;line-height:1.1}
+.brand b span{font-weight:400;color:#b9cadb}
+.brand small{display:block;font-size:9px;letter-spacing:1.3px;color:#97aec4}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 13px;font-weight:600;white-space:nowrap}
+.refresh{background:linear-gradient(135deg,#e5edf5,#b3c4d4);color:#142a40;border:0}
+.mode{background:#19334e;color:#eef4fa;border-color:#3c546d}
+main{max-width:1240px;margin:auto;padding:22px 20px 0}
+.hero{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 12% 35%,#46617a66,transparent 37%),linear-gradient(110deg,#203d58,#0a192a 66%);color:#fff;padding:21px 30px;min-height:184px;display:flex;align-items:center;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:28px 28px}
+.hero-copy{max-width:72%;position:relative;z-index:2}
+.kicker{color:#b9cbdc;font-size:10px;letter-spacing:2px;font-weight:700;direction:ltr;text-align:right}
+.hero h1{font-size:clamp(26px,3.4vw,36px);line-height:1.28;margin:6px 0 4px}
+.hero h1 span{color:#bfcfdf}
+.hero p{color:#bdcbd9;margin:0;font-size:13px}
+.hero .stamp{display:inline-block;color:#b9cbdc;margin-top:12px;font-size:11px}
+.radar{position:absolute;width:180px;height:180px;left:8%;top:50%;transform:translateY(-50%);border:1px solid #b9cee34d;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 50px #9dc5e216}
+.radar:before,.radar:after{content:"";position:absolute;border:1px solid #c6ddf54a;border-radius:50%;inset:18px}
+.radar:after{inset:36px;border-style:dashed}
+.radar svg{width:82px;height:82px;fill:none;stroke:#dce8f4;stroke-width:2.5;filter:drop-shadow(0 0 9px #b6d0e8)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat small{color:var(--muted);display:block;font-size:11px}
+.stat strong{font-size:25px;line-height:1.3;display:block;font-variant-numeric:tabular-nums}
+.stat i{font-style:normal;background:var(--soft);color:var(--accent);border-radius:9px;width:35px;height:35px;display:grid;place-items:center;font-size:18px}
+.workspace{display:grid;grid-template-columns:218px minmax(0,1fr);gap:18px}
+aside{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+aside h3{margin:0 0 12px;font-size:14px}
+.nav{display:grid;gap:5px}
+.nav button{padding:10px;border:1px solid transparent;background:transparent;border-radius:8px;text-align:right;color:var(--muted);font-weight:600}
+.nav button.active{background:var(--soft);color:var(--accent);border-color:var(--line)}
+.sources{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.source{display:flex;align-items:center;gap:8px;margin:11px 0;direction:ltr;color:var(--muted);font-size:11px}
+.source .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#a5b3c2}
+.dot.ok{background:#22a77b}.dot.error{background:#e39b48}
+.smark{width:27px;height:27px;border-radius:7px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:10px}
+.feed{min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:10px}
+.heading h2{font-size:23px;margin:0}
+.heading small,.count{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;margin-bottom:11px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}
+input{flex:1;width:100%}
+select{max-width:155px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:11px}
+.chips button.active{background:var(--soft);color:var(--accent);font-weight:700;border-color:#8ea9c2}
+.notice{padding:10px 13px;border:1px solid #d0a26d;background:var(--card);border-radius:10px;color:var(--muted);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+article:hover{transform:translateY(-3px);box-shadow:0 9px 22px #10273e18}
+.visual{height:65px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(115deg,#2c4863,#0c1c30);color:#d6e1ed;position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #d5e5f42b;border-radius:50%;left:15%;top:-40px;box-shadow:0 0 0 18px #d9ebff0c,0 0 0 36px #d9ebff08}
+.visual b{font-size:10px;letter-spacing:1px}.visual span{font-size:27px}
+.body{padding:14px;display:flex;flex:1;flex-direction:column;gap:9px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted);direction:ltr}
+.label{background:var(--soft);color:var(--accent);padding:3px 7px;border-radius:6px;font-size:10px;white-space:nowrap}
+article h3{font-size:15px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+time{font-size:11px;color:var(--muted);margin-top:auto}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:9px}
+.bottom a{color:var(--accent);font-weight:700;font-size:12px}
+.save{width:35px;height:34px;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:8px;font-size:18px}
+.save.saved{background:var(--accent);color:var(--card)}
+.empty{text-align:center;border:1px dashed var(--line);padding:40px 15px;border-radius:13px;color:var(--muted);grid-column:1/-1;background:var(--card)}
+.skeleton{height:230px;border-radius:13px;background:linear-gradient(100deg,var(--card) 25%,var(--soft) 50%,var(--card) 75%);background-size:200% 100%;animation:shine 1.4s infinite}
+@keyframes shine{to{background-position:-200% 0}}
+#more{margin:15px auto;display:block}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:11px;gap:8px}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,#253f59,#081522 65%);display:grid;place-items:center;text-align:center;color:#f3f7fb;animation:leave .3s 2.7s forwards}
+#splash .logo{width:75px;height:75px;margin:0 auto 18px;border-radius:20px}
+#splash .logo svg{width:47px;height:47px}
+#splash h2{font-size:31px;letter-spacing:2px;margin:0}
+#splash p{color:#bacbdd}
+.progress{width:180px;height:3px;background:#45596e;margin:16px auto;border-radius:9px;overflow:hidden}
+.progress i{height:100%;display:block;background:#e2edf7;animation:progress 2.7s linear forwards}
+@keyframes progress{from{width:0}to{width:100%}}
+@keyframes leave{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}aside{display:none}.hero-copy{max-width:85%}.radar{opacity:.35;left:1%}}
+@media(max-width:560px){main{padding:12px 11px 0}.top{padding:12px 11px}.brand b{font-size:15px}.brand small{font-size:7px}.logo{width:34px;height:34px}.btn{padding:8px 10px;font-size:12px}.hero{padding:21px 15px;min-height:170px}.hero-copy{max-width:100%}.radar{opacity:.17;left:-46px}.stats{grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0 20px}.stat{padding:10px}.stat strong{font-size:22px}.stat i{width:29px;height:29px}.grid{grid-template-columns:1fr}.filters{gap:5px;flex-wrap:wrap}.filters input{flex:1 1 100%}.filters select{flex:1;max-width:none}.heading h2{font-size:21px}.hero h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}.skeleton{animation:none}.progress i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div><div class="logo"><svg viewBox="0 0 40 40"><path d="M5 22h9l4-12 6 19 5-7h6"/></svg></div>
+  <h2 dir="ltr">TECHPULSE</h2><p>مرحباً بك في عالم التقنية</p><div class="progress"><i></i></div></div>
+</div>
+<header><div class="top">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 40 40"><path d="M5 22h9l4-12 6 19 5-7h6"/></svg></div><div><b>TECH<span>PULSE</span></b><small>TECH NEWS DASHBOARD</small></div></div>
+  <div class="actions"><button class="btn mode" id="mode" aria-label="تبديل المظهر">◐ المظهر</button><button class="btn refresh" id="refresh">↻ تحديث</button></div>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><div class="kicker">TECH INTELLIGENCE / 004</div><h1>العالم يتغيّر.<br><span>ابقَ في قلب التقنية.</span></h1><p>موجزك اليومي لأخبار التكنولوجيا والذكاء الاصطناعي والبرمجة.</p><span class="stamp" id="updated">بانتظار الاتصال بالمصادر...</span></div>
+    <div class="radar" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M9 52h26l10-25 15 46 10-21h21"/></svg></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><div><small>الأخبار المتاحة</small><strong id="total">—</strong></div><i>▤</i></div>
+    <div class="stat"><div><small>المصادر المتصلة</small><strong id="online">—</strong></div><i>◎</i></div>
+    <div class="stat"><div><small>الذكاء الاصطناعي</small><strong id="ai">—</strong></div><i>✦</i></div>
+    <div class="stat"><div><small>المفضلة</small><strong id="saved">0</strong></div><i>☆</i></div>
+  </div>
+  <div class="workspace">
+    <aside><h3>الأقسام</h3><nav class="nav" id="nav"></nav><div class="sources"><h3>المصادر المباشرة</h3><div id="sources"></div></div></aside>
+    <section class="feed"><div class="heading"><div><small>YOUR DAILY BRIEF</small><h2 id="title">آخر الأخبار</h2></div><span class="count" id="count" aria-live="polite"></span></div>
+      <div class="filters"><input type="search" id="search" placeholder="ابحث في عناوين الأخبار..." aria-label="البحث"><select id="source" aria-label="المصدر"><option value="all">جميع المصادر</option></select><select id="sort" aria-label="الترتيب"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option></select></div>
+      <div class="chips" id="chips"></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="grid" id="grid"></div>
+      <button class="btn" id="more" hidden>عرض المزيد ↓</button>
+    </section>
+  </div>
+  <footer><b dir="ltr">TECHPULSE / TASK #004</b><span>تصميم وتنفيذ علي العبيد</span><span>Public APIs • No API Keys</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names={tc:"TechCrunch",hn:"Hacker News",dev:"DEV Community"};
+const marks={tc:"TC",hn:"HN",dev:"DEV"};
+const categories={all:"آخر الأخبار",ai:"الذكاء الاصطناعي",code:"البرمجة والتطوير",tech:"التكنولوجيا",security:"الأمن السيبراني",favorites:"المفضلة"};
+const icons={ai:"✦",code:"‹/›",tech:"◎",security:"◇"};
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function plain(s){return new DOMParser().parseFromString(String(s||""),"text/html").body.textContent.trim()}
+function url(s){try{let u=new URL(s);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:""}catch{return ""}}
+function classify(title,tags="",source){
+  const s=(title+" "+tags).toLowerCase();
+  if(/\b(ai|llm|gpt|chatgpt|openai|anthropic|gemini|claude|machine learning|artificial intelligence)\b/.test(s))return "ai";
+  if(/\b(security|cybersecurity|malware|breach|vulnerability|privacy|ransomware)\b/.test(s))return "security";
+  if(source==="dev"||/\b(programming|developer|python|javascript|coding|rust|react|github|linux|api|software|framework)\b/.test(s))return "code";
+  return "tech";
+}
+function item(source,id,title,link,date,tags=""){
+  title=plain(title);link=url(link);
+  if(!title||!link||!Number.isFinite(Date.parse(date)))return null;
+  return {id:source+":"+id,source,title,url:link,published:new Date(date).toISOString(),category:classify(title,tags,source)};
+}
+async function get(endpoint){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try{const r=await fetch(endpoint,{signal:controller.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}
+  finally{clearTimeout(timeout)}
+}
+const fetchers={
+  tc:async()=> (await get("https://techcrunch.com/wp-json/wp/v2/posts?per_page=20&_fields=id,title,link,date_gmt")).map(x=>item("tc",x.id,x.title.rendered,x.link,x.date_gmt+"Z")),
+  hn:async()=> (await get("https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=50")).hits.filter(x=>/\b(ai|tech|software|hardware|code|programming|developer|chip|linux|google|apple|microsoft|web|python|javascript|git|android|security|computer|network|app|browser|server|database|api|quantum)\b/i.test(x.title||"")).map(x=>item("hn",x.objectID,x.title,x.url||("https://news.ycombinator.com/item?id="+x.objectID),x.created_at)),
+  dev:async()=> (await get("https://dev.to/api/articles/latest?per_page=25")).map(x=>item("dev",x.id,x.title,x.url,x.published_at,x.tag_list?.join(" ")||""))
+};
+function valid(a){return a&&names[a.source]&&icons[a.category]&&url(a.url)&&typeof a.title==="string"&&Number.isFinite(Date.parse(a.published))}
+function arr(a){return Array.isArray(a)?a.filter(valid):[]}
+let articles=arr(read("tp3.news",[])), favorites=arr(read("tp3.favorites",[]));
+let statuses={},view="all",limit=12,busy=false,attempted=false,last=read("tp3.updated",null);
+function date(s){return new Intl.DateTimeFormat("ar-SY",{dateStyle:"medium",timeStyle:"short"}).format(new Date(s))}
+for(const [k,v] of Object.entries(names)){
+  const o=document.createElement("option");o.value=k;o.textContent=v;$("source").append(o);
+}
+for(const [k,v] of Object.entries(categories)){
+  for(const id of ["nav","chips"]){
+    const b=document.createElement("button");b.textContent=k==="all"?"الكل":v;b.dataset.view=k;b.onclick=()=>{view=k;limit=12;render()};$(id).append(b);
+  }
+}
+function card(a){
+  const el=document.createElement("article");
+  el.innerHTML='<div class="visual"><b>TECHPULSE / DAILY</b><span></span></div><div class="body"><div class="meta"><b></b><span class="label"></span></div><h3 dir="auto"></h3><time></time><div class="bottom"><a target="_blank" rel="noopener noreferrer">قراءة الخبر ↗</a><button class="save"></button></div></div>';
+  el.querySelector(".visual span").textContent=icons[a.category];
+  el.querySelector(".meta b").textContent=names[a.source];el.querySelector(".label").textContent=categories[a.category];
+  el.querySelector("h3").textContent=a.title;el.querySelector("time").dateTime=a.published;el.querySelector("time").textContent=date(a.published);
+  el.querySelector("a").href=url(a.url);
+  const b=el.querySelector(".save"),yes=favorites.some(f=>f.id===a.id);b.textContent=yes?"★":"☆";b.classList.toggle("saved",yes);b.setAttribute("aria-label",yes?"إزالة من المفضلة":"حفظ في المفضلة");b.setAttribute("aria-pressed",String(yes));
+  b.onclick=()=>{favorites=yes?favorites.filter(f=>f.id!==a.id):[a,...favorites];if(!store("tp3.favorites",favorites))alert("التخزين المحلي غير متاح؛ الحفظ مؤقت.");render()};
+  return el;
+}
+function render(){
+  const ok=Object.values(statuses).filter(s=>s==="ok").length;
+  $("total").textContent=articles.length;$("online").textContent=ok+"/3";$("ai").textContent=articles.filter(a=>a.category==="ai").length;$("saved").textContent=favorites.length;
+  $("updated").textContent=last&&Number.isFinite(Date.parse(last))?"آخر جلب ناجح: "+date(last):"بانتظار جلب الأخبار";
+  $("title").textContent=categories[view];
+  document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-pressed",String(b.dataset.view===view))});
+  $("sources").replaceChildren();
+  for(const [k,v] of Object.entries(names)){
+    const row=document.createElement("div");row.className="source";
+    const mark=document.createElement("span");mark.className="smark";mark.textContent=marks[k];
+    const text=document.createElement("span");text.textContent=v;
+    const dot=document.createElement("span");dot.className="dot "+(statuses[k]||"");dot.title=statuses[k]==="ok"?"متصل":statuses[k]==="error"?"تعذر الجلب":"بانتظار الجلب";dot.setAttribute("aria-label",dot.title);
+    row.append(mark,text,dot);$("sources").append(row);
+  }
+  const q=$("search").value.trim().toLowerCase(),source=$("source").value;
+  const items=(view==="favorites"?favorites:articles.filter(a=>view==="all"||a.category===view)).filter(a=>(source==="all"||source===a.source)&&(!q||(a.title+" "+names[a.source]+" "+categories[a.category]).toLowerCase().includes(q))).sort((a,b)=>$("sort").value==="new"?Date.parse(b.published)-Date.parse(a.published):Date.parse(a.published)-Date.parse(b.published));
+  $("count").textContent=busy&&!articles.length&&view!=="favorites"?"جارٍ الجلب...":items.length+" خبر";
+  const failures=Object.values(statuses).filter(x=>x==="error").length;
+  const msg=attempted&&failures?("تعذر جلب "+failures+" من المصادر. "+(articles.length?"نعرض الأخبار المتاحة وآخر نسخة محفوظة.":"تحقق من اتصالك ثم اضغط تحديث.")):"";
+  $("notice").hidden=!msg;$("notice").textContent=msg;
+  const grid=$("grid");grid.replaceChildren();grid.setAttribute("aria-busy",String(busy));
+  if(busy&&!articles.length&&view!=="favorites"){for(let i=0;i<4;i++){let s=document.createElement("div");s.className="skeleton";grid.append(s)}}
+  else if(items.length)items.slice(0,limit).forEach(a=>grid.append(card(a)));
+  else{const e=document.createElement("div");e.className="empty";e.textContent=view==="favorites"?"لا توجد أخبار محفوظة بعد.":articles.length?"لا توجد نتائج مطابقة.":"لا توجد أخبار متاحة. اضغط تحديث للمحاولة مجدداً.";grid.append(e)}
+  $("more").hidden=items.length<=limit;
+}
+async function refresh(){
+  if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="جارٍ التحديث...";render();
+  const keys=Object.keys(fetchers),results=await Promise.allSettled(keys.map(k=>fetchers[k]()));
+  const all=[];
+  results.forEach((r,i)=>{const k=keys[i],data=r.status==="fulfilled"?r.value.filter(valid):[];statuses[k]=data.length?"ok":"error";all.push(...(data.length?data:articles.filter(a=>a.source===k)))});
+  const unique=new Map();all.sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).forEach(a=>{if(!unique.has(a.url))unique.set(a.url,a)});
+  articles=[...unique.values()];if(Object.values(statuses).includes("ok")){last=new Date().toISOString();store("tp3.updated",last)}
+  store("tp3.news",articles);attempted=true;busy=false;$("refresh").disabled=false;$("refresh").textContent="↻ تحديث";render();
+}
+$("mode").onclick=()=>{document.body.classList.toggle("dark");store("tp3.dark",document.body.classList.contains("dark"))};
+document.body.classList.toggle("dark",read("tp3.dark",true)===true);
+$("refresh").onclick=refresh;
+$("more").onclick=()=>{limit+=12;render()};
+["search","source","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{limit=12;render()}));
+setTimeout(()=>$("splash").remove(),3000);
+render();refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);
+window.addEventListener("online",refresh);
+</script>
+</body>
+</html>
